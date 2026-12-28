@@ -66,6 +66,16 @@ blockquote{margin:0;padding:0 0 0 16px;border-left:2px solid var(--accent);font-
     s2.appendChild(ol);
     app.appendChild(s2);
 
+    /* 2.5 注意事项 */
+    if(d.notes && d.notes.length){
+      var sn = sec();
+      sn.appendChild(el('h2','', '注意'));
+      var uln = el('ul','plain');
+      d.notes.forEach(function(t){ uln.appendChild(el('li','', t)); });
+      sn.appendChild(uln);
+      app.appendChild(sn);
+    }
+
     /* 3 这周你的变化 */
     if(d.changes && d.changes.length){
       var s3 = sec();
