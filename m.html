@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>你的页</title>
+<style>
+:root{--bg:#F7F6F3;--card:#fff;--text:#1C1B19;--muted:#6B6862;--accent:#2F4F43;--line:#E4E1DB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:40px 20px 64px}
+@media(min-width:414px){.wrap{padding-left:24px;padding-right:24px}}
+h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 6px;letter-spacing:.2px}
+h2{font-size:20px;line-height:1.5;font-weight:600;margin:0 0 16px}
+.small{font-size:13px;line-height:1.6;color:var(--muted)}
+.tiny{font-size:12px;line-height:1.5;color:var(--muted)}
+section{margin:0 0 48px}
+section.reveal{animation:up 240ms ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.reveal{animation:none}}
+.lead{font-size:19px;line-height:1.6;margin:0}
+ol.list{list-style:none;margin:0;padding:0;counter-reset:item}
+ol.list li{position:relative;padding:0 0 18px 34px;counter-increment:item}
+ol.list li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:4px;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:.06em}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{margin:0 0 14px}
+blockquote{margin:0;padding:0 0 0 16px;border-left:2px solid var(--accent);font-size:19px;line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:24px 0 0;
+  background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:999px;
+  font:inherit;font-size:17px;cursor:pointer}
+.hr{height:1px;background:var(--line);border:0;margin:0 0 24px}
+.foot {margin-top:0}
+.err{padding-top:40px}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+(function(){
+  var app = document.getElementById('app');
+  var q = new URLSearchParams(location.search);
+  var u = q.get('u') || '';
+
+  function el(tag, cls, txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  function sec(){var s=document.createElement('section'); s.className='reveal'; return s;}
+
+  function render(d){
+    app.innerHTML='';
+    /* 1 封面 */
+    var s1 = sec();
+    s1.appendChild(el('h1','', d.name + '，你的页'));
+    s1.appendChild(el('p','small', d.week || ''));
+    s1.appendChild(el('p','lead', d.theme || ''));
+    s1.appendChild(el('p','small', d.coach || ''));
+    app.appendChild(s1);
+
+    /* 2 本周练什么 */
+    var s2 = sec();
+    s2.appendChild(el('h2','', '本周练什么'));
+    var ol = el('ol','list');
+    (d.plan || []).forEach(function(t){ ol.appendChild(el('li','', t)); });
+    s2.appendChild(ol);
+    app.appendChild(s2);
+
+    /* 3 这周你的变化 */
+    if(d.changes && d.changes.length){
+      var s3 = sec();
+      s3.appendChild(el('h2','', '这周你的变化'));
+      var ul = el('ul','plain');
+      d.changes.forEach(function(t){ ul.appendChild(el('li','', t)); });
+      s3.appendChild(ul);
+      app.appendChild(s3);
+    }
+
+    /* 4 你的一句话 */
+    if(d.quote){
+      var s4 = sec();
+      s4.appendChild(el('h2','', '你的一句话'));
+      var bq = document.createElement('blockquote');
+      bq.textContent = d.quote;
+      s4.appendChild(bq);
+      app.appendChild(s4);
+    }
+
+    /* 5 我们一起 */
+    var s5 = sec();
+    s5.appendChild(el('h2','', '我们一起'));
+    s5.appendChild(el('p','', d.together || ''));
+    s5.appendChild(el('p','small', d.next || ''));
+    var btn = el('button','cta', '微信跟我说一句');
+    btn.type='button';
+    btn.onclick = function(){ location.href = 'index.html'; };
+    s5.appendChild(btn);
+    app.appendChild(s5);
+
+    /* 6 教练 + 小字 */
+    var s6 = sec();
+    s6.className += ' foot';
+    s6.appendChild(el('hr','hr'));
+    s6.appendChild(el('p','small', d.coach || ''));
+    s6.appendChild(el('p','tiny', '本页为训练记录，不作医疗建议，不适先就医。'));
+    app.appendChild(s6);
+
+    /* 入场：只播一次 */
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }});
+      },{threshold:.15});
+      document.querySelectorAll('section').forEach(function(n){ io.observe(n); });
+    }
+  }
+
+  function fail(msg){
+    app.innerHTML='';
+    var p = el('p','small err', msg);
+    app.appendChild(p);
+  }
+
+  if(!u){ fail('这条链接不完整。'); return; }
+  fetch('data/' + encodeURIComponent(u) + '.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function(){ fail('没找到这一页。'); });
+})();
+</script>
+</body>
+</html>
