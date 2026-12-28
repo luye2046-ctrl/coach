@@ -4,137 +4,217 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>你的页</title>
+<title>训练记录</title>
 <style>
-:root{--bg:#F7F6F3;--card:#fff;--text:#1C1B19;--muted:#6B6862;--accent:#2F4F43;--line:#E4E1DB}
+:root{
+  --bg:#F6F4EF; --ink:#17171A; --main:#2C4A3E; --accent:#B07B4F;
+  --line:#E3DDD1; --gray:#7C786E; --faint:#A9A49A;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
-.wrap{max-width:640px;margin:0 auto;padding:40px 20px 64px}
-@media(min-width:414px){.wrap{padding-left:24px;padding-right:24px}}
-h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 6px;letter-spacing:.2px}
-h2{font-size:20px;line-height:1.5;font-weight:600;margin:0 0 16px}
-.small{font-size:13px;line-height:1.6;color:var(--muted)}
-.tiny{font-size:12px;line-height:1.5;color:var(--muted)}
-section{margin:0 0 48px}
-section.reveal{animation:up 240ms ease-out both}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){section.reveal{animation:none}}
-.lead{font-size:19px;line-height:1.6;margin:0}
-ol.list{list-style:none;margin:0;padding:0;counter-reset:item}
-ol.list li{position:relative;padding:0 0 18px 34px;counter-increment:item}
-ol.list li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:4px;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:.06em}
-ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{margin:0 0 14px}
-blockquote{margin:0;padding:0 0 0 16px;border-left:2px solid var(--accent);font-size:19px;line-height:1.6}
-.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:24px 0 0;
-  background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:999px;
-  font:inherit;font-size:17px;cursor:pointer}
-.hr{height:1px;background:var(--line);border:0;margin:0 0 24px}
-.foot {margin-top:0}
-.err{padding-top:40px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:0 22px 48px}
+
+/* 顶栏 */
+.bar{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.02em}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--main);color:var(--main);font-family:var(--serif);font-size:13px;line-height:1}
+.no{font-size:10px;letter-spacing:.18em;color:var(--gray)}
+
+/* 抬头 */
+.head{padding:28px 0 28px}
+.kicker{font-size:10px;letter-spacing:.3em;color:var(--gray)}
+.head h1{margin:8px 0 4px;font-family:var(--serif);font-size:28px;line-height:1.35;font-weight:600;letter-spacing:.01em}
+.sub{font-size:13px;color:var(--gray)}
+
+/* 锚点区 */
+.anchor{position:relative;min-height:180px;padding:24px 0 56px;border-top:1px solid var(--line)}
+.anchor .vline{position:absolute;left:0;top:24px;width:2px;height:32px;background:var(--main)}
+.anchor .label{margin-left:14px;font-size:10px;letter-spacing:.24em;color:var(--gray)}
+.anchor .theme{margin:8px 0 0 14px;max-width:290px;font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:600}
+.bigno{position:absolute;right:-2px;bottom:-12px;font-family:var(--serif);font-size:96px;line-height:1;font-weight:400;color:var(--main);opacity:.08;letter-spacing:-.02em;user-select:none;pointer-events:none}
+
+/* 通用块 */
+section.blk{padding:28px 0 0;opacity:0;transform:translateY(8px);
+  transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+section.blk.in{opacity:1;transform:none}
+h2{margin:0 0 12px;font-size:10px;font-weight:400;letter-spacing:.24em;color:var(--gray)}
+
+/* 训练行 */
+ol.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:48px;padding:13px 0;border-bottom:1px dashed var(--line)}
+ol.rows .idx{flex:0 0 26px;font-family:var(--serif);font-size:11px;color:var(--accent);letter-spacing:.06em}
+ol.rows .name{flex:1 1 auto;font-size:15px}
+ol.rows .dose{flex:0 0 auto;font-size:13px;color:var(--gray);text-align:right;letter-spacing:.01em}
+
+/* 注意 */
+ul.notes{list-style:none;margin:0;padding:0}
+ul.notes li{position:relative;padding:0 0 10px 18px;font-size:13px;line-height:1.7;color:var(--gray)}
+ul.notes li::before{content:"";position:absolute;left:0;top:10px;width:12px;height:1px;background:var(--accent)}
+
+/* 变化 */
+ul.changes{list-style:none;margin:0;padding:0}
+ul.changes li{position:relative;padding:0 0 12px 18px;font-size:15px;line-height:1.8}
+ul.changes li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:1px;background:var(--accent)}
+
+/* 你的一句话 */
+.quote{min-height:44px;padding:0 0 10px;border-bottom:1px dashed var(--line);font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--faint)}
+
+/* 我们一起 */
+.together{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.count{display:flex;align-items:baseline;gap:4px}
+.count b{font-family:var(--serif);font-size:56px;line-height:1;font-weight:600;letter-spacing:-.02em}
+.count span{font-size:13px;color:var(--gray)}
+.next{font-size:13px;color:var(--gray);text-align:right;padding-bottom:6px}
+.slogan{margin:18px 0 0;font-size:13px;color:var(--gray)}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin:10px 0 0;
+  background:transparent;color:var(--main);border:1px solid var(--main);border-radius:0;
+  font:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer}
+.cta:active{background:var(--main);color:#fff}
+
+/* 教练 */
+.coach{display:flex;gap:16px;align-items:flex-start;padding-top:28px;border-top:1px solid var(--line)}
+.frame{flex:0 0 88px;width:88px;height:88px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;color:var(--faint)}
+.coach .cb{flex:1 1 auto}
+.coach .nm{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.4}
+.coach .cr{font-size:12px;color:var(--gray);line-height:1.7}
+.disclaimer{margin:32px 0 0;font-size:10px;letter-spacing:.02em;color:var(--faint)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
+<div class="wrap" id="app"></div>
 <script>
 (function(){
-  var app = document.getElementById('app');
-  var q = new URLSearchParams(location.search);
-  var u = q.get('u') || '';
-
-  function el(tag, cls, txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-  function sec(){var s=document.createElement('section'); s.className='reveal'; return s;}
+  var app=document.getElementById('app');
+  var u=new URLSearchParams(location.search).get('u')||'';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 
   function render(d){
     app.innerHTML='';
-    /* 1 封面 */
-    var s1 = sec();
-    s1.appendChild(el('h1','', d.name + '，你的页'));
-    s1.appendChild(el('p','small', d.week || ''));
-    s1.appendChild(el('p','lead', d.theme || ''));
-    s1.appendChild(el('p','small', d.coach || ''));
+    /* 顶栏 */
+    var bar=el('div','bar');
+    var brand=el('div','brand');
+    brand.appendChild(el('span','mark','鹿'));
+    brand.appendChild(el('span','', '小鹿｜健身教练'));
+    bar.appendChild(brand);
+    bar.appendChild(el('div','no','NO.'+(d.no||'')+' · '+(d.date||'')));
+    app.appendChild(bar);
+
+    /* 抬头 */
+    var head=el('div','head');
+    head.appendChild(el('div','kicker','训练记录'));
+    head.appendChild(el('h1','',d.name||''));
+    head.appendChild(el('div','sub',d.week||''));
+    app.appendChild(head);
+
+    /* 锚点区 */
+    var an=el('section','anchor');
+    an.appendChild(el('div','vline'));
+    an.appendChild(el('div','label','本周主题'));
+    an.appendChild(el('p','theme',d.theme||''));
+    an.appendChild(el('div','bigno',d.no||''));
+    app.appendChild(an);
+
+    /* 本周练什么 */
+    var s1=el('section','blk');
+    s1.appendChild(el('h2','','本周练什么'));
+    var ol=el('ol','rows');
+    (d.plan||[]).forEach(function(it,i){
+      var li=document.createElement('li');
+      li.appendChild(el('span','idx','0'+(i+1)));
+      li.appendChild(el('span','name',it.t));
+      li.appendChild(el('span','dose',it.d||''));
+      ol.appendChild(li);
+    });
+    s1.appendChild(ol);
     app.appendChild(s1);
 
-    /* 2 本周练什么 */
-    var s2 = sec();
-    s2.appendChild(el('h2','', '本周练什么'));
-    var ol = el('ol','list');
-    (d.plan || []).forEach(function(t){ ol.appendChild(el('li','', t)); });
-    s2.appendChild(ol);
-    app.appendChild(s2);
-
-    /* 2.5 注意事项 */
-    if(d.notes && d.notes.length){
-      var sn = sec();
-      sn.appendChild(el('h2','', '注意'));
-      var uln = el('ul','plain');
-      d.notes.forEach(function(t){ uln.appendChild(el('li','', t)); });
-      sn.appendChild(uln);
-      app.appendChild(sn);
+    /* 注意 */
+    if(d.notes&&d.notes.length){
+      var s2=el('section','blk');
+      s2.appendChild(el('h2','','注意'));
+      var un=el('ul','notes');
+      d.notes.forEach(function(t){ un.appendChild(el('li','',t)); });
+      s2.appendChild(un);
+      app.appendChild(s2);
     }
 
-    /* 3 这周你的变化 */
-    if(d.changes && d.changes.length){
-      var s3 = sec();
-      s3.appendChild(el('h2','', '这周你的变化'));
-      var ul = el('ul','plain');
-      d.changes.forEach(function(t){ ul.appendChild(el('li','', t)); });
-      s3.appendChild(ul);
+    /* 这周你的变化 */
+    if(d.changes&&d.changes.length){
+      var s3=el('section','blk');
+      s3.appendChild(el('h2','','这周你的变化'));
+      var uc=el('ul','changes');
+      d.changes.forEach(function(t){ uc.appendChild(el('li','',t)); });
+      s3.appendChild(uc);
       app.appendChild(s3);
     }
 
-    /* 4 你的一句话 */
-    if(d.quote){
-      var s4 = sec();
-      s4.appendChild(el('h2','', '你的一句话'));
-      var bq = document.createElement('blockquote');
-      bq.textContent = d.quote;
-      s4.appendChild(bq);
-      app.appendChild(s4);
-    }
+    /* 你的一句话 */
+    var s4=el('section','blk');
+    s4.appendChild(el('h2','','你的一句话'));
+    s4.appendChild(el('div','quote', d.quote || '—— 这里留给你自己写'));
+    app.appendChild(s4);
 
-    /* 5 我们一起 */
-    var s5 = sec();
-    s5.appendChild(el('h2','', '我们一起'));
-    s5.appendChild(el('p','', d.together || ''));
-    s5.appendChild(el('p','small', d.next || ''));
-    var btn = el('button','cta', '微信跟我说一句');
+    /* 我们一起 */
+    var s5=el('section','blk');
+    s5.appendChild(el('h2','','我们一起'));
+    var tg=el('div','together');
+    var ct=el('div','count');
+    var b=el('b','','0');
+    ct.appendChild(b);
+    ct.appendChild(el('span','','次'));
+    tg.appendChild(ct);
+    tg.appendChild(el('div','next',d.next||''));
+    s5.appendChild(tg);
+    s5.appendChild(el('p','slogan','一次说一件，练到位。'));
+    var btn=el('button','cta','微信跟我说一句');
     btn.type='button';
-    btn.onclick = function(){ location.href = 'index.html'; };
+    btn.onclick=function(){location.href='index.html';};
     s5.appendChild(btn);
     app.appendChild(s5);
 
-    /* 6 教练 + 小字 */
-    var s6 = sec();
-    s6.className += ' foot';
-    s6.appendChild(el('hr','hr'));
-    s6.appendChild(el('p','small', d.coach || ''));
-    s6.appendChild(el('p','tiny', '本页为训练记录，不作医疗建议，不适先就医。'));
+    /* 教练 + 免责 */
+    var s6=el('section','blk coach');
+    var fr=el('div','frame','微信');
+    var cb=el('div','cb');
+    cb.appendChild(el('div','nm','小鹿'));
+    cb.appendChild(el('div','cr','健身教练证 ｜ 滑雪国职证'));
+    cb.appendChild(el('div','cr','微信 luye66'));
+    s6.appendChild(fr); s6.appendChild(cb);
     app.appendChild(s6);
+    app.appendChild(el('p','disclaimer','本页为训练记录，不作医疗建议，不适先就医。'));
 
-    /* 入场：只播一次 */
+    /* 入场 */
+    var blks=document.querySelectorAll('section.blk');
     if('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }});
-      },{threshold:.15});
-      document.querySelectorAll('section').forEach(function(n){ io.observe(n); });
-    }
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+      },{threshold:.12});
+      blks.forEach(function(n,i){ n.style.transitionDelay=(i*60)+'ms'; io.observe(n); });
+    } else { blks.forEach(function(n){ n.classList.add('in'); }); }
+
+    /* 数字 0→3 */
+    var target=parseInt(d.sessions||0,10)||0, t0=null;
+    if(target>0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var step=function(ts){
+        if(!t0)t0=ts;
+        var p=Math.min(1,(ts-t0)/600);
+        b.textContent=String(Math.round(p*target));
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    } else { b.textContent=String(target); }
   }
 
-  function fail(msg){
-    app.innerHTML='';
-    var p = el('p','small err', msg);
-    app.appendChild(p);
-  }
-
-  if(!u){ fail('这条链接不完整。'); return; }
-  fetch('data/' + encodeURIComponent(u) + '.json', {cache:'no-store'})
+  if(!u){ app.appendChild(el('p','disclaimer','这条链接不完整。')); return; }
+  fetch('data/'+encodeURIComponent(u)+'.json',{cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
-    .catch(function(){ fail('没找到这一页。'); });
+    .catch(function(){ app.appendChild(el('p','disclaimer','没找到这一页。')); });
 })();
 </script>
 </body>
